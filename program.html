@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="cs"><head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="podklady/01_logo.png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Program | Dětské polytrauma 2027</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#742e54",
+            "on-secondary": "#1B365D",
+            "on-primary-fixed-variant": "#00497c",
+            "primary-fixed-dim": "#9dcaff",
+            "archive-2027": "#FFA3CF",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#ffdcc5",
+            "status-closed-bg": "#FDECEA",
+            "surface-dim": "#d8dae1",
+            "background": "#f8f9ff",
+            "on-primary-fixed": "#001d35",
+            "on-tertiary-container": "#ffefe6",
+            "surface-container-low": "#f1f3fa",
+            "surface-bright": "#f8f9ff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#ecf3ff",
+            "primary-fixed": "#d1e4ff",
+            "surface": "#FFFFFF",
+            "secondary": "#FFA3CF",
+            "on-tertiary": "#FFFFFF",
+            "inverse-primary": "#9dcaff",
+            "tertiary-fixed-dim": "#ffb782",
+            "primary-container": "#0072BC",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#301400",
+            "surface-container-highest": "#e0e2e9",
+            "on-surface": "#1B365D",
+            "secondary-fixed": "#ffd8e7",
+            "secondary-fixed-dim": "#ffafd4",
+            "neutral": "#FFFFFF",
+            "logo-blue": "#0072BC",
+            "surface-alt": "#EDF4F8",
+            "on-background": "#181c21",
+            "outline": "#D5E1EA",
+            "on-surface-variant": "#404751",
+            "on-surface-muted": "#5B6B7F",
+            "on-error": "#ffffff",
+            "status-open": "#1E7A4C",
+            "status-open-bg": "#E6F4EC",
+            "on-secondary-fixed": "#3d0026",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "status-few-bg": "#FFF4D6",
+            "secondary-light": "#FFE6F2",
+            "archive-2026": "#FFCC00",
+            "status-closed": "#B42318",
+            "surface-container-high": "#e6e8ef",
+            "primary": "#005994",
+            "inverse-surface": "#2d3136",
+            "tertiary": "#1B365D",
+            "on-tertiary-fixed-variant": "#703700",
+            "surface-variant": "#e0e2e9",
+            "inverse-on-surface": "#eef1f7",
+            "surface-container": "#eceef4",
+            "secondary-container": "#fea2ce",
+            "outline-variant": "#c0c7d3",
+            "tertiary-container": "#ab5801",
+            "surface-tint": "#0062a2",
+            "status-few": "#8A5A00",
+            "on-secondary-container": "#7b345a"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "margin": "24px",
+            "space-xl": "48px",
+            "space-xs": "4px",
+            "space-section-mobile": "56px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "space-section": "96px"
+          },
+          "fontFamily": {
+            "h4": ["Poppins"],
+            "display-mobile": ["Poppins"],
+            "h2": ["Poppins"],
+            "h2-mobile": ["Poppins"],
+            "label-caps": ["Poppins"],
+            "body-sm": ["Poppins"],
+            "body-lg": ["Poppins"],
+            "time": ["Poppins"],
+            "h1": ["Poppins"],
+            "h1-mobile": ["Poppins"],
+            "display": ["Poppins"],
+            "body-md": ["Poppins"],
+            "h3": ["Poppins"]
+          },
+          "fontSize": {
+            "h4": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "display-mobile": ["40px", { "lineHeight": "1.08", "fontWeight": "800" }],
+            "h2": ["36px", { "lineHeight": "1.15", "fontWeight": "700" }],
+            "h2-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "label-caps": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "1.65", "fontWeight": "400" }],
+            "time": ["16px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "h1-mobile": ["34px", { "lineHeight": "1.12", "fontWeight": "700" }],
+            "display": ["64px", { "lineHeight": "1.05", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "h3": ["24px", { "lineHeight": "1.25", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-tertiary antialiased selection:bg-tertiary selection:text-on-tertiary">
+<!-- 1. Sticky white top bar -->
+<header class="sticky top-0 z-50 w-full bg-surface border-b-2 border-tertiary">
+<div class="w-full max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between gap-6">
+<a class="flex items-center shrink-0 focus:outline-none" href="index.html">
+<div class="w-[56px] h-[56px] rounded-full bg-white border-2 border-[#0072BC] flex items-center justify-center shrink-0" style="border:none;overflow:hidden"><img src="podklady/01_logo.png" alt="Dětské polytrauma" style="width:100%;height:100%;object-fit:contain"/></div>
+</a>
+<nav aria-label="Hlavní navigace" class="hidden lg:flex items-center gap-5">
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="index.html">Úvod</a>
+<a aria-current="page" class="whitespace-nowrap font-body-md text-body-md font-bold text-tertiary border-b-[3px] border-[#FFA3CF] pb-1" href="program.html">Program</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="workshop.html">Workshop</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="konference.html">Konference</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="prednasejici.html">Přednášející</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="prakticke-info.html">Praktické info</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="partneri.html">Partneři</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="aktuality.html">Aktuality</a>
+<a class="whitespace-nowrap font-body-md text-body-md font-semibold text-tertiary hover:text-[#0072BC] transition-colors duration-200" href="archiv.html">Archiv</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center justify-center bg-archive-2027 text-tertiary hover:bg-tertiary hover:text-on-tertiary font-body-md text-body-md font-bold px-6 py-2.5 rounded-full transition-colors duration-200" href="index.html#akce">
+          Registrace
+        </a>
+</div>
+</div>
+</header>
+<main>
+<section class="bg-[#1B365D] text-white py-12 lg:py-16">
+<div class="max-w-[1200px] mx-auto px-6">
+<span class="inline-block font-label-caps text-label-caps text-[#FFA3CF] uppercase tracking-widest mb-3">IX. ROČNÍK · 26.–27. 11. 2026</span>
+<h1 class="font-display-mobile text-display-mobile lg:font-display lg:text-display text-white mb-4">Program</h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-2xl mb-8">Program X. ročníku 2027 zveřejníme během léta. Do té doby si můžete prohlédnout program IX. ročníku.</p>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white/10 font-body-md text-body-md font-semibold px-6 py-2.5 rounded-full transition-colors duration-200" href="#workshop">Workshop 26. 11.</a>
+<a aria-current="page" class="inline-flex items-center justify-center bg-[#FFA3CF] text-[#1B365D] font-body-md text-body-md font-bold px-6 py-2.5 rounded-full" href="#konference">Konference 27. 11.</a>
+</div>
+<a class="inline-flex items-center justify-center gap-2 bg-[#FFA3CF] text-[#1B365D] hover:bg-white font-body-md text-body-md font-bold px-6 py-2.5 rounded-full transition-colors duration-200" href="podklady/DP2026_program.pdf" target="_blank" rel="noopener"><span class="material-symbols-outlined text-xl">download</span>Program IX. ročníku (PDF)</a>
+</div>
+</div>
+</section>
+<section class="bg-[#FFA3CF] py-5 border-b-2 border-[#1B365D] sticky top-20 z-40">
+<div class="max-w-[1200px] mx-auto px-6"><div class="flex flex-wrap items-center gap-2.5"><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#uvod">Úvodní přednáška</a><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#blok-1">I. blok</a><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#blok-2">II. blok</a><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#blok-3">III. blok</a><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#blok-4">IV. blok</a><a class="px-4 py-2 rounded-full bg-white text-[#1B365D] hover:bg-[#1B365D] hover:text-white font-body-sm text-body-sm font-semibold transition-colors" href="#workshop">Workshop</a></div></div>
+</section>
+<section class="bg-surface py-12 lg:py-16">
+<div class="max-w-[1200px] mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-8 space-y-4">
+<h2 id="konference" class="scroll-mt-40 text-[32px] lg:text-[40px] font-extrabold leading-[1.1] text-tertiary mb-2">Konference · 27. 11. 2026</h2>
+<div class="bg-[#EDF4F8] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">7:00–8:20</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Registrace účastníků</span></div></div>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">8:30–9:00</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Zahájení konference, úvodní video</span><ul class="mt-2 space-y-0.5 font-body-sm text-body-sm text-[#5B6B7F]"><li>ředitel FNO: MUDr. Jiří Havrlant, MHA</li><li>děkan LF OU: doc. MUDr. Rastislav Maďar, PhD., MBA, FRCPS</li><li>ředitel ZZS MSK: MUDr. David Holeš, Ph.D.</li><li>AKUTNĚ.CZ: prof. MUDr. Petr Štourač, Ph.D., MBA, LL.M., FESAIC</li><li>organizační výbor: J. Coufalová, J. Divák, M. Hlávková, N. Walachová</li><li>a hosté</li></ul></div></div>
+<details id="uvod" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28" open><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">Úvodní přednáška · 9:00–9:15</div><div class="font-body-sm text-body-sm text-white/60 mt-1">1 přednáška</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Je něco nového v léčbě polytraumatu u dětí v roce 2026?</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Jan Divák (FN Ostrava, LF OU)</p></div></div></div></details>
+<details id="blok-1" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28"><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">I. blok · 9:15–10:40</div><div class="font-body-sm text-body-sm text-white/85 mt-1">Předsedající: D. Holeš, L. Tulinský, P. Jaššo</div><div class="font-body-sm text-body-sm text-white/60 mt-1">6 přednášek</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Požár v klubu – analýza přednemocničního a nemocničního zvládnutí hromadného postižení zdraví u dětí 15–20 let</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Petr Jaššo (ZZS MSK, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">2.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Využití AI v přednemocniční neodkladné péči</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Tomáš Ježek (ZZS Hradec Králové)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">3.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Poranění trachey u dětí – dva různé příběhy</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Vojtěch Legerský, Michaela Ducháčová (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">20 min</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE6F2] text-[#1B365D] text-xs font-bold">kazuistiky</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">4.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Možnosti chirurgické léčby poranění trachey u dětí</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Lubomír Tulinský (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">15 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">5.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Když na druhém konci linky není dospělý</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">David Souček (ZZS MSK)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">6.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">NF Kryštůfek – pomáháme dětem a záchranářům</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Petr Jaššo (ZZS MSK, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div></div></details>
+<div class="bg-[#FFE6F2] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#1B365D] tabular-nums shrink-0 sm:w-28 pt-0.5">10:40–11:00</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Přestávka</span></div></div>
+<details id="blok-2" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28"><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">II. blok · 11:00–12:40</div><div class="font-body-sm text-body-sm text-white/85 mt-1">Předsedající: S. Nosáľ, P. Štourač, I. Slívová</div><div class="font-body-sm text-body-sm text-white/60 mt-1">8 přednášek</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Příběh se špatným koncem – využití pupilometrie</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Marián Potoček (FN Ostrava)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE6F2] text-[#1B365D] text-xs font-bold">kazuistika</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">2.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Záchrana dolní končetiny</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Jan Divák (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE6F2] text-[#1B365D] text-xs font-bold">kazuistika</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">3.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Končetinový kompartment syndrom</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Slavomír Nosáľ, Tomáš Bělohlávek (Univerzitná nemocnica Martin, JLF UK v Martine)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">15 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">4.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Kopřivná – poslední zatáčka před urgentem</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Ivana Slívová (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">5 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">5.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Když bikepark bolí: závažné poranění břicha u dětí</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Gabriela Demlová, Ivana Slívová (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">6.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Je nutné mít plán B</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">David Holeš (ZZS MSK, LF OU), Iveta Láryšová (FN Ostrava, LF OU), Pavel Heinige (Fakultní Thomayerova nemocnice, 3. LF UK Praha)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">20 min</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFE6F2] text-[#1B365D] text-xs font-bold">kazuistika</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">7.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Poranění parenchymatózních orgánů u dětí – možnosti invazivní radiologie</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Tomáš Jonszta (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">15 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">8.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Kulatý stůl: poranění parenchymatózních orgánů u dětí napříč pracovišti ČR a SR</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Moderátor: Jan Divák (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">15 min</span><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FFA3CF] text-[#1B365D] text-xs font-bold">kulatý stůl</span></div></div></div></div></details>
+<div class="bg-[#FFE6F2] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#1B365D] tabular-nums shrink-0 sm:w-28 pt-0.5">12:40–13:40</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Oběd</span></div></div>
+<details id="blok-3" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28"><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">III. blok · 13:40–14:50</div><div class="font-body-sm text-body-sm text-white/85 mt-1">Předsedající: M. Bohoněk, T. Zaoral, J. Coufalová</div><div class="font-body-sm text-body-sm text-white/60 mt-1">5 přednášek</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Traumaticko-hemoragický šok u dětí (fyziologie, patofyziologie, léčba)</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Alena Trčková (KDAR, FN Brno)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">15 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">2.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Plná krev u dospělých, stejně jako u dětí</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Miloš Bohoněk (ÚLM, hematologie a transfuziologie FBMI ČVUT a ÚVN Praha)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">20 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">3.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Naše zkušenosti s plnou krví ve FNO</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Tomáš Zaoral (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">4.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Chlapec od přehrady</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Markéta Nowaková (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">5.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Význam zdravotních klaunů v nemocnici</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Jana Vomočilová (Zdravotní klaun, o.p.s.)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div></div></details>
+<div class="bg-[#FFE6F2] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#1B365D] tabular-nums shrink-0 sm:w-28 pt-0.5">14:50–15:20</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Přestávka</span></div></div>
+<details id="blok-4" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28"><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">IV. blok · 15:20–16:25</div><div class="font-body-sm text-body-sm text-white/85 mt-1">Předsedající: O. Volný, M. Hlávková, N. Walachová</div><div class="font-body-sm text-body-sm text-white/60 mt-1">4 přednášky</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Urinating in the sink – mýty a fakta</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Pavel Heinige (Fakultní Thomayerova nemocnice, 3. LF UK Praha)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">2.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Poranění genitálu u dívek</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Jana Medvecká (Nemocnice AGEL Ostrava-Vítkovice)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">10 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">3.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Znásilnění u mladistvých</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Lenka Jarčíková, Vladimír Handl (Kriminální policie MSK)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">20 min</span></div></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">4.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Sociální sítě a dětský mozek</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Ondřej Volný, Jan Uhlíř (FN Ostrava, LF OU)</p><div class="flex flex-wrap items-center gap-2 mt-2.5"><span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF4F8] text-[#1B365D] text-xs font-semibold">20 min</span></div></div></div></div></details>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">16:25</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Závěr konference</span></div></div>
+<h2 id="workshop" class="scroll-mt-40 text-[32px] lg:text-[40px] font-extrabold leading-[1.1] text-tertiary pt-12 mb-2">Workshop · 26. 11. 2026</h2>
+<div class="bg-[#EDF4F8] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">7:20–7:50</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Registrace účastníků</span></div></div>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">8:00–8:30</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Slavnostní zahájení a úvodní slovo</span><ul class="mt-2 space-y-0.5 font-body-sm text-body-sm text-[#5B6B7F]"><li>J. Divák, N. Walachová, J. Coufalová, M. Hlávková</li></ul></div></div>
+<details id="ws-prakticke" class="group border-2 border-[#1B365D] rounded-lg overflow-hidden bg-white scroll-mt-28" open><summary class="list-none cursor-pointer bg-[#1B365D] px-6 py-5 flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden"><div><div class="font-label-caps text-label-caps uppercase text-[#FFA3CF]">Praktické workshopy · 8:30–10:20</div><div class="font-body-sm text-body-sm text-white/60 mt-1">4 stanoviště</div></div><span class="material-symbols-outlined text-[#FFA3CF] text-2xl shrink-0 transition-transform group-open:rotate-180">expand_more</span></summary><div class="divide-y divide-[#D5E1EA]"><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">1.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Zajištění intraoseálního vstupu</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Michal Mašek (Teleflex)</p></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">2.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Pupilometrie a periferní žilní vstup se systémem BD Nexiva</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Marián Potoček (Mondiag), Radek Zemánek (BD)</p></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">3.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Hrudní punkce a drenáž</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Juraj Rodina, Renáta Ječmínková (FN Ostrava)</p></div></div><div class="px-6 py-5 flex gap-5"><div class="font-time text-time text-[#0072BC] tabular-nums shrink-0 w-7 pt-0.5">4.</div><div class="flex-1"><h3 class="font-body-md text-body-md font-bold text-[#1B365D] mb-1">Ultrazvukové vyšetření FAST</h3><p class="font-body-sm text-body-sm text-[#5B6B7F]">Tomáš Zaoral (FN Ostrava)</p></div></div></div></details>
+<div class="bg-[#FFE6F2] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#1B365D] tabular-nums shrink-0 sm:w-28 pt-0.5">10:20–10:40</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Přestávka na občerstvení</span></div></div>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">10:40–13:30</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Týmové simulace</span></div></div>
+<div class="bg-[#FFE6F2] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#1B365D] tabular-nums shrink-0 sm:w-28 pt-0.5">13:30–14:10</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Obědová přestávka</span></div></div>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">14:10–16:00</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Týmové simulace</span></div></div>
+<div class="bg-white border-2 border-[#1B365D] rounded-DEFAULT px-6 py-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6"><span class="font-time text-time text-[#0072BC] tabular-nums shrink-0 sm:w-28 pt-0.5">16:00–16:15</span><div><span class="font-body-md text-body-md font-bold text-[#1B365D]">Ukončení workshopu</span></div></div>
+<div class="bg-[#EDF4F8] rounded-lg p-6 lg:p-8 mt-6">
+<h3 class="font-h4 text-h4 font-bold text-[#1B365D] mb-5">Lektoři workshopu</h3>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4"><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">Mgr. Radim Holek</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">ZZS MSK</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Renáta Ječmínková, Ph.D.</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Kateřina Netri, MBA</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Markéta Nowaková, MBA</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Markéta Pavlisková</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">ZZS MSK</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Juraj Rodina</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">Bc. Vít Svrčina</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">ZZS MSK</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">Bc. Petr Theuer</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">ZZS MSK</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Bořek Trávníček, MBA</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">Bc. Miroslav Valčák</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">ZZS MSK</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">Mgr. Nela Walachová</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, ZZS MSK, LF OU</span></li><li class="flex flex-col"><span class="font-body-md text-body-md font-semibold text-[#1B365D]">MUDr. Tomáš Zaoral, Ph.D.</span><span class="font-body-sm text-body-sm text-[#5B6B7F]">FNO, LF OU</span></li></ul>
+</div>
+<div class="bg-[#1B365D] text-white rounded-lg px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 mt-6">
+<span class="font-time text-time text-[#FFA3CF] tabular-nums shrink-0 sm:w-28">26. 11. od 19:00</span>
+<div><span class="font-body-md text-body-md font-bold">Společenský večer</span><p class="font-body-sm text-body-sm text-white/80">Rock and Roll GARAGE Club Ostrava, Martinovská 3262/50, Ostrava</p></div>
+</div>
+</div>
+<aside class="lg:col-span-4 lg:sticky lg:top-40 space-y-8">
+<div class="bg-white border-2 border-[#1B365D] rounded-lg p-6 space-y-5">
+<div><div class="font-label-caps text-label-caps uppercase text-[#0072BC] mb-1">Konference</div><p class="font-body-md text-body-md font-bold text-[#1B365D]">Aula VŠB – Technická univerzita Ostrava</p><p class="font-body-sm text-body-sm text-[#5B6B7F]">17. listopadu 2172/15, Ostrava-Poruba</p></div>
+<iframe title="Mapa – Aula VŠB-TUO" class="w-full h-48 rounded-DEFAULT border border-[#D5E1EA]" loading="lazy" src="https://maps.google.com/maps?q=Aula%20V%C5%A0B-TUO%2C%2017.%20listopadu%202172%2F15%2C%20Ostrava-Poruba&z=15&output=embed"></iframe>
+<div><div class="font-label-caps text-label-caps uppercase text-[#0072BC] mb-1">Workshop</div><p class="font-body-md text-body-md font-bold text-[#1B365D]">SIMLEK – areál LF OU, budova ZZ</p><p class="font-body-sm text-body-sm text-[#5B6B7F]">Syllabova 19, Ostrava-Vítkovice</p></div>
+<div><div class="font-label-caps text-label-caps uppercase text-[#0072BC] mb-1">Společenský večer</div><p class="font-body-md text-body-md font-bold text-[#1B365D]">Rock and Roll GARAGE Club Ostrava</p><p class="font-body-sm text-body-sm text-[#5B6B7F]">Martinovská 3262/50, Ostrava</p></div>
+</div>
+<div class="rounded-lg overflow-hidden border-2 border-[#1B365D] min-h-[260px] bg-[#E5E9EF] flex items-center justify-center" style="background:url(podklady/konf_kulaty_stul.jpg) center/cover no-repeat"></div>
+<div class="w-[140px] h-[230px] border-2 border-dashed border-[#1B365D]/60 rounded-DEFAULT flex items-center justify-center" style="border:none;background:url(podklady/panacci/kluk_ostny.png) center bottom/contain no-repeat" aria-hidden="true"></div>
+</aside>
+</div>
+</div>
+</section>
+</main>
+<!-- 11. Navy #1B365D footer with white text -->
+<footer class="relative bg-tertiary text-on-tertiary py-14">
+<div class="w-full max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+<div class="flex items-center gap-5">
+<div class="w-[56px] h-[56px] rounded-full bg-white border-2 border-[#0072BC] flex items-center justify-center shrink-0" style="border:none;overflow:hidden"><img src="podklady/01_logo.png" alt="Dětské polytrauma" style="width:100%;height:100%;object-fit:contain"/></div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-tertiary">Dětské polytrauma, z.s.</p>
+<p class="font-body-sm text-body-sm text-on-tertiary opacity-80">IČO 09042229 · info@detskepolytrauma.cz</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-6 lg:pr-44">
+<div class="flex items-center gap-3">
+<a aria-label="Facebook" class="w-10 h-10 rounded-full bg-surface/10 hover:bg-archive-2027 hover:text-tertiary flex items-center justify-center transition-colors" href="https://www.facebook.com/profile.php?id=100067147763537" target="_blank" rel="noopener">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+</a>
+<a aria-label="Instagram" class="w-10 h-10 rounded-full bg-surface/10 hover:bg-archive-2027 hover:text-tertiary flex items-center justify-center transition-colors" href="https://www.instagram.com/detske_polytrauma/" target="_blank" rel="noopener">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+<div class="flex items-center gap-6 font-body-sm text-body-sm">
+<a class="text-on-tertiary hover:text-archive-2027 transition-colors" href="https://www.detskepolytrauma.cz/zpracovani_osobnich_udaju.docx">Zpracování osobních údajů</a>
+<a class="text-on-tertiary hover:text-archive-2027 transition-colors" href="#">Nastavení cookies</a>
+</div>
+</div>
+</div>
+<!-- Large panáček placeholder standing on footer edge -->
+<div class="hidden lg:flex absolute bottom-0 right-8 w-[160px] h-[260px] border-2 border-dashed border-on-tertiary/50 rounded-DEFAULT bg-tertiary/80 items-center justify-center" style="border:none;background:url(podklady/panacci/divka_plast.png) center bottom/contain no-repeat" aria-hidden="true"></div>
+<div class="w-full max-w-[1200px] mx-auto px-6 mt-8 pt-6 border-t border-white/15 font-body-sm text-body-sm text-white/70 lg:pr-48"><a class="underline hover:text-archive-2027 font-semibold" href="o-nas.html">O nás a kontakt</a> · <a class="underline hover:text-archive-2027" href="archiv.html">Archiv</a><br/>Úvodní stránka v různých fázích roku: <a class="underline hover:text-archive-2027" href="index.html">Registrace otevřena</a> · <a class="underline hover:text-archive-2027" href="pred-registraci.html">Před registrací</a> · <a class="underline hover:text-archive-2027" href="vyprodano.html">Vyprodáno</a> · <a class="underline hover:text-archive-2027" href="konferencni-den.html">Konferenční den</a> · <a class="underline hover:text-archive-2027" href="po-akci.html">Po akci</a></div>
+</footer>
+</body></html>
