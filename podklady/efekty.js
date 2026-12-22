@@ -16,6 +16,16 @@
   // rozměry se měří, až když je stránka celá načtená
   const poRozvrzeni = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn);
 
+  // --- mapa: z Googlu se načte až po kliknutí (bez skriptu je to obyčejný odkaz do Google Map)
+  $$('a.fx-mapa[data-mapa]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const m = document.createElement('iframe');
+    m.className = [...a.classList].filter(c => /^(w-|h-|border|rounded)/.test(c)).join(' ');
+    m.title = a.dataset.nazev; m.src = a.dataset.mapa;
+    a.replaceWith(m); m.focus();
+  }));
+
   // --- hlavička a mobilní menu
   const hlava = $('header'), nav = hlava && $('nav', hlava);
   if (nav) {

@@ -18,7 +18,7 @@ Všechny stránky mají `noindex`, takže je vyhledávače nezaindexují.
 - Každá stránka má vlastní titulek, popis a náhled pro sdílení (`podklady/nahled.jpg`).
 - Termíny, místa, ceny a zprávy jsou i ve strukturovaných datech (schema.org, JSON-LD).
 - Obsah je přímo v HTML, fotky jsou skutečné obrázky s popisem a nic není skryté, dokud se nescrolluje.
-- Písma, styly a ikony jsou součástí webu. Z cizího serveru se načítají jen mapy Google.
+- Písma, styly a ikony jsou součástí webu. Z cizího serveru se načte jen mapa Google, a to až po kliknutí. Web nepoužívá cookies.
 - „Přidat do kalendáře“ stahuje soubory z `podklady/kalendar/` (termíny jsou označené jako předběžné).
 
 ## Úpravy
@@ -34,4 +34,4 @@ HTML se neupravuje ručně, při dalším sestavení by se změny přepsaly. Zdr
 3. Odstranit `noindex, nofollow` ze všech stránek a přidat `sitemap.xml`.
 4. V `robots.txt` povolit vyhledávací roboty včetně `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot` a `Claude-User`.
 5. Přesměrovat staré adresy na nové (301).
-6. Napojit registraci, čekací listinu, odběr novinek, dotazník a nastavení cookies (teď nikam nevedou).
+6. Napojit registraci, čekací listinu, odběr novinek a dotazník (teď nikam nevedou).
