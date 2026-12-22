@@ -109,9 +109,31 @@
     zkontroluj();
   });
 
+  // --- film: přehraje se v okně přes stránku, stahuje se až po kliknutí (bez skriptu odkaz otevře samotné video)
+  const filmy = $$('a[href$=".mp4"]');
+  if (filmy.length && 'showModal' in HTMLDialogElement.prototype) {
+    const video = el('video', { controls: true, playsInline: true, preload: 'none' });
+    const zavri = el('button', { type: 'button', className: 'fx-zavrit' });
+    zavri.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    zavri.setAttribute('aria-label', 'Zavřít film');
+    const kino = el('dialog', { className: 'fx-prohlizec fx-kino' }, el('figure', {}, video), el('p', { textContent: 'Úvodní film IX. ročníku' }), zavri);
+    kino.setAttribute('aria-label', 'Úvodní film IX. ročníku');
+    zavri.addEventListener('click', () => kino.close());
+    kino.addEventListener('click', e => { if (e.target.matches('dialog, figure')) kino.close(); });
+    kino.addEventListener('close', () => video.pause());
+    document.body.append(kino);
+    filmy.forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (!video.src) video.src = a.href;
+      kino.showModal();
+      video.play().catch(() => {});
+    }));
+  }
+
   // --- fotogalerie
   const obr = f => $('.foto-img', f);
-  const fotky = $$('main .foto.border-2').filter(f => f.children.length === 1);
+  const fotky = $$('main .foto.border-2').filter(f => f.children.length === 1 && !f.closest('a'));
   if (fotky.length && 'showModal' in HTMLDialogElement.prototype) {
     let i = 0;
     const TVARY = { close: 'M6 6l12 12M18 6L6 18', chevron_left: 'M15 5l-7 7 7 7', chevron_right: 'M9 5l7 7-7 7' };

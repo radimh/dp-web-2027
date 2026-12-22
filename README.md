@@ -27,6 +27,7 @@ HTML se neupravuje ručně, při dalším sestavení by se změny přepsaly. Zdr
 - `prog2026.py`: program; do `SHRNUTI` lze ke každé přednášce doplnit shrnutí a prezentaci od autora.
 - `dokonceni.py`: popisy stránek, termíny, ceny a místa pro strukturovaná data a kalendář.
 - Sestavení `zsh sestav.sh`, kontrola `python3 -I kontrola.py`.
+- Úvodní film je `web_build/video/uvodni-film-2026.mp4` (720p, 31 MB), zmenšený z originálu programem `web_build/video/zmensi.swift`. Na stránky ho vkládá `web_build/film.py`.
 
 ## Až půjde web naostro
 1. Výbor potvrdí termíny, ceny a texty; ukázkové aktuality se nahradí skutečnými.

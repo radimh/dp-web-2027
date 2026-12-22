@@ -53,6 +53,7 @@ header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
 @keyframes fx-objev { from { opacity: 0; } }
 .fx-prohlizec figure { margin: 0; min-height: 0; padding: 64px 76px 8px; display: grid; place-items: center; }
 .fx-prohlizec img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 12px; }
+.fx-kino video { width: min(100%, calc((100dvh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
 .fx-prohlizec img.fx-nova { animation: fx-nova .35s var(--out); }
 @keyframes fx-nova { from { opacity: 0; translate: var(--fx-smer, 0) 0; } }
 .fx-prohlizec p { margin: 0; padding: 10px 24px 24px; text-align: center; font-weight: 600; }
