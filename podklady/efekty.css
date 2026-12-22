@@ -1,0 +1,109 @@
+/* Dětské polytrauma – animace a dynamické prvky.
+   Pohyb používá samostatné vlastnosti translate/rotate/scale, aby se nepral s transform z Tailwindu.
+   Kdo má v systému zapnuté „omezit pohyb“, uvidí stránku bez animací (blok na konci). */
+
+:root { --navy: #1B365D; --blue: #0072BC; --pink: #FFA3CF; --pink-light: #FFE6F2; --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.22, 1, .36, 1); }
+
+body { overflow-x: clip; }
+
+/* 1. Plynulý přechod mezi stránkami, hlavička zůstává na místě */
+@view-transition { navigation: auto; }
+header.sticky { view-transition-name: hlavicka; transition: box-shadow .25s; }
+header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* 2. Karty se při scrollování vynoří (třídu přidává skript jen prvkům pod okrajem okna) */
+.fx-karta, .fx-karta.fx-foto { transition: opacity .6s var(--out), translate .6s var(--out); transition-delay: var(--fx-d, 0ms); }
+.fx-ceka { opacity: 0; translate: 0 28px; }
+
+/* 3. Náplast s termínem se při načtení „přilepí“ */
+@keyframes fx-prilep { 0% { opacity: 0; scale: 1.25; rotate: 7deg; } 60% { opacity: 1; scale: .97; rotate: -1deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+.fx-naplast { animation: fx-prilep .7s .25s var(--out) both; }
+.fx-odpocet { display: block; width: fit-content; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.5; }
+
+/* 4. Řetězec péče: čára se nakreslí a kroky se postupně rozsvítí */
+.fx-retez .fx-cara { transform-origin: left center; scale: 0 1; transition: scale 1.8s .15s cubic-bezier(.45, 0, .4, 1); }
+.fx-retez .fx-krok { background-color: #fff !important; transition: background-color .3s, scale .5s var(--spring); transition-delay: calc(150ms + var(--fx-i) * 420ms); scale: .82; }
+.fx-retez.fx-hotovo .fx-cara { scale: 1 1; }
+.fx-retez.fx-hotovo .fx-krok { background-color: var(--pink) !important; scale: 1; }
+
+/* 5. Panáčci vyskočí, když se k nim doscrolluje, a po najetí nebo klepnutí se zakývají */
+.fx-panacek { transform-origin: center bottom; transition: scale .6s var(--spring), opacity .2s; }
+.fx-panacek.fx-schovany { scale: .4; opacity: 0; }
+@keyframes fx-kyv { 0%, 100% { rotate: 0deg; } 20% { rotate: -7deg; } 45% { rotate: 6deg; } 70% { rotate: -4deg; } 88% { rotate: 2deg; } }
+.fx-panacek.fx-kyve { animation: fx-kyv .9s ease-in-out; }
+
+/* 6. Fotky: jemné přiblížení a prohlížeč přes celou obrazovku */
+.fx-foto { cursor: zoom-in; transition: scale .35s var(--out), box-shadow .35s; }
+.fx-foto:hover { scale: 1.025; box-shadow: 0 14px 34px rgba(27, 54, 93, .28); position: relative; z-index: 1; }
+.fx-foto:focus-visible, .fx-menu a:focus-visible, .fx-menu-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.fx-prohlizec { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 31, 54, .96); color: #fff; overflow: hidden; }
+.fx-prohlizec::backdrop { background: rgba(15, 31, 54, .7); }
+.fx-prohlizec[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: fx-objev .25s ease-out; }
+@keyframes fx-objev { from { opacity: 0; } }
+.fx-prohlizec figure { margin: 0; min-height: 0; padding: 64px 76px 8px; display: grid; place-items: center; }
+.fx-prohlizec img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 12px; }
+.fx-prohlizec img.fx-nova { animation: fx-nova .35s var(--out); }
+@keyframes fx-nova { from { opacity: 0; translate: var(--fx-smer, 0) 0; } }
+.fx-prohlizec p { margin: 0; padding: 10px 24px 24px; text-align: center; font-weight: 600; }
+.fx-prohlizec p span { opacity: .75; font-weight: 400; margin-left: 10px; }
+.fx-prohlizec button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--pink); color: var(--navy); display: grid; place-items: center; cursor: pointer; transition: background-color .2s; }
+.fx-prohlizec button:hover { background: #fff; }
+.fx-prohlizec button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fx-zavrit { top: 12px; right: 14px; }
+.fx-zpet { left: 14px; top: calc(50% - 24px); }
+.fx-dal { right: 14px; top: calc(50% - 24px); }
+@media (max-width: 700px) {
+  .fx-prohlizec figure { padding: 72px 12px 8px; }
+  .fx-prohlizec p { padding-bottom: 88px; }
+  .fx-zpet, .fx-dal { top: auto; bottom: 24px; }
+  .fx-zpet { left: calc(50% - 58px); } .fx-dal { right: calc(50% - 58px); }
+}
+
+/* 7. Rozbalování bloků programu a dotazů (prohlížeče bez podpory je rozbalí skokem) */
+@supports selector(details::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .35s var(--out), opacity .3s, content-visibility .35s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+/* přilepená lišta bloků nesmí zakrýt začátek bloku; na telefonu je v jednom řádku a posouvá se do stran */
+[data-stranka=program] main [id] { scroll-margin-top: 184px; }
+@media (max-width: 767.98px) {
+  .fx-lista { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .fx-lista > a { flex: none; }
+}
+.fx-cip-aktivni { background-color: var(--navy) !important; color: #fff !important; }
+
+/* 8. Mobilní menu */
+.fx-menu-btn { display: none; width: 48px; height: 48px; flex: none; border: 2px solid var(--navy); border-radius: 50%; background: #fff; cursor: pointer; place-items: center; }
+.fx-menu-btn i { display: block; grid-area: 1 / 1; width: 20px; height: 2.5px; border-radius: 2px; background: var(--navy); transition: translate .25s var(--out), rotate .25s var(--out), opacity .15s; }
+.fx-menu-btn i:nth-child(1) { translate: 0 -6px; } .fx-menu-btn i:nth-child(3) { translate: 0 6px; }
+.fx-menu-btn[aria-expanded=true] i:nth-child(1) { translate: 0 0; rotate: 45deg; }
+.fx-menu-btn[aria-expanded=true] i:nth-child(2) { opacity: 0; }
+.fx-menu-btn[aria-expanded=true] i:nth-child(3) { translate: 0 0; rotate: -45deg; }
+.fx-menu { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-block: 2px solid var(--navy); box-shadow: 0 24px 40px rgba(27, 54, 93, .22); padding: 8px 24px 20px; max-height: calc(100dvh - 82px); overflow-y: auto; visibility: hidden; opacity: 0; translate: 0 -12px; transition: opacity .2s, translate .25s var(--out), visibility 0s .25s; }
+.fx-menu.fx-otevrene { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+.fx-menu a { display: block; padding: 13px 4px; border-bottom: 1px solid #D5E1EA; color: var(--navy); font-size: 18px; font-weight: 600; }
+.fx-menu a:last-child { border-bottom: 0; }
+.fx-menu a[aria-current=page] { font-weight: 800; box-shadow: inset 5px 0 0 var(--pink); padding-left: 16px; }
+/* devět položek se do lišty vejde až od 1180 px */
+@media (max-width: 1179.98px) { .fx-menu-btn { display: grid; } header.fx-js nav:not(.fx-menu) { display: none; } }
+@media (min-width: 1180px) { .fx-menu { display: none; } }
+
+/* 9. Hledání přednášejících */
+.fx-hledat { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 28px; }
+.fx-hledat input { flex: 1 1 280px; max-width: 460px; min-width: 0; height: 52px; padding: 0 22px; border: 2px solid var(--navy); border-radius: 999px; font-size: 16px; color: var(--navy); background: #fff; }
+.fx-hledat input::placeholder { color: #5B6B7F; opacity: 1; }
+.fx-hledat input:focus { outline: 3px solid var(--pink); outline-offset: 2px; border-color: var(--navy); box-shadow: none; }
+.fx-hledat output { color: #4A5A6E; font-size: 15px; }
+.fx-objevit { animation: fx-objevit .35s var(--out); }
+@keyframes fx-objevit { from { opacity: 0; translate: 0 14px; } }
+.fx-nic { padding: 28px; border: 2px dashed var(--navy); border-radius: 24px; color: var(--navy); font-weight: 600; }
+.fx-skryto { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
+}
+@media print { .fx-ceka, .fx-panacek.fx-schovany { opacity: 1; translate: none; scale: none; } .fx-menu, .fx-menu-btn { display: none; } }
