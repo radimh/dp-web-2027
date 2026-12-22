@@ -13,12 +13,8 @@
   addEventListener('scroll', zkontroluj, { passive: true });
   addEventListener('resize', zkontroluj);
   addEventListener('beforeprint', () => { cekajici.forEach(([p, akce]) => akce(p)); cekajici = []; });
-  // Tailwind z CDN skládá styly až za běhu; rozměry se měří, teprve když jsou hotové
-  const poRozvrzeni = fn => {
-    let pokus = 0;
-    const zkus = () => getComputedStyle($('main .grid') || document.body).display !== 'block' || pokus++ > 30 ? fn() : setTimeout(zkus, 100);
-    document.readyState === 'complete' ? zkus() : addEventListener('load', zkus);
-  };
+  // rozměry se měří, až když je stránka celá načtená
+  const poRozvrzeni = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn);
 
   // --- hlavička a mobilní menu
   const hlava = $('header'), nav = hlava && $('nav', hlava);
@@ -90,7 +86,7 @@
 
     // --- karty: jen ty, které jsou po načtení pod okrajem okna
     const karty = $$('main .grid > *').filter(k => !k.closest('.fx-retez, .fx-hotovo, form, details') && !k.parentElement.closest('.fx-karta')
-      && !k.matches('.fx-panacek, aside') && getComputedStyle(k).position === 'static' && k.getBoundingClientRect().height < innerHeight * 1.2
+      && !k.matches('.fx-panacek, aside') && (k.matches('.foto') || getComputedStyle(k).position === 'static') && k.getBoundingClientRect().height < innerHeight * 1.2
       && k.getBoundingClientRect().top > innerHeight && (k.classList.add('fx-karta'), true));
     karty.forEach(k => {
       const stejnyRadek = [...k.parentElement.children].filter(s => Math.abs(s.offsetTop - k.offsetTop) < 4);
@@ -104,24 +100,19 @@
   });
 
   // --- fotogalerie
-  const popisky = {
-    '10_foto_workshop_tym': 'Týmová simulace na workshopu', '11_foto_workshop_simulace': 'Nácvik zajištění dýchacích cest', '12_foto_workshop_scenar': 'Karta simulačního scénáře',
-    '14_foto_konference_recnik': 'Přednáška v Aule VŠB-TUO', '15_foto_ucastnice': 'Na workshopu v SIMLEKu', '16_foto_zdravotni_klauni': 'Zdravotní klaun',
-    konf_aula_plna: 'Plná Aula VŠB-TUO', konf_klauni: 'Zdravotní klauni ve foyer', konf_krystufek: 'Kryštůfek na pódiu', konf_kulaty_stul: 'Diskuse na pódiu',
-    vecer: 'Setkání účastníků', ws_debriefing: 'Rozbor simulace s lektory', ws_simulace_tym: 'Týmová simulace na workshopu', ws_skupina: 'Účastníci a lektoři workshopu',
-  };
-  const zdroj = f => f.style.backgroundImage.match(/podklady\/([^"')]+)/)[1];
-  const fotky = $$('main div[style*=".jpg"]').filter(f => !f.children.length && f.className.includes('border-2') && popisky[zdroj(f).replace('.jpg', '')]);
+  const obr = f => $('.foto-img', f);
+  const fotky = $$('main .foto.border-2').filter(f => f.children.length === 1);
   if (fotky.length && 'showModal' in HTMLDialogElement.prototype) {
     let i = 0;
-    const ikona = n => el('span', { className: 'material-symbols-outlined', textContent: n, ariaHidden: 'true' });
+    const TVARY = { close: 'M6 6l12 12M18 6L6 18', chevron_left: 'M15 5l-7 7 7 7', chevron_right: 'M9 5l7 7-7 7' };
+    const ikona = n => { const o = el('span', { ariaHidden: 'true' }); o.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${TVARY[n]}"/></svg>`; return o; };
     const img = el('img'), popis = el('p');
     popis.setAttribute('aria-live', 'polite');
     const tlacitko = (cls, jmeno, ic, fn) => { const b = el('button', { type: 'button', className: cls, onclick: fn }, ikona(ic)); b.setAttribute('aria-label', jmeno); return b; };
     const ukaz = (n, smer = 0) => {
       i = (n + fotky.length) % fotky.length;
-      const nazev = popisky[zdroj(fotky[i]).replace('.jpg', '')];
-      img.src = 'podklady/' + zdroj(fotky[i]); img.alt = nazev;
+      const nazev = obr(fotky[i]).alt;
+      img.src = obr(fotky[i]).getAttribute('src'); img.alt = nazev;
       img.style.setProperty('--fx-smer', smer * 48 + 'px');
       img.classList.remove('fx-nova'); void img.offsetWidth; img.classList.add('fx-nova');
       popis.replaceChildren(nazev, ...(fotky.length > 1 ? [el('span', { textContent: `${i + 1} z ${fotky.length}` })] : []));
@@ -138,7 +129,7 @@
     fotky.forEach((f, n) => {
       f.classList.add('fx-foto'); f.tabIndex = 0;
       f.setAttribute('role', 'button');
-      f.setAttribute('aria-label', 'Zvětšit fotku: ' + popisky[zdroj(f).replace('.jpg', '')]);
+      f.setAttribute('aria-label', 'Zvětšit fotku: ' + obr(f).alt);
       const otevri = () => { ukaz(n); okno.showModal(); };
       f.addEventListener('click', otevri);
       f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); otevri(); } });

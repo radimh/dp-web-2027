@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Detske polytrauma//web//CS
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:workshop-2027@detskepolytrauma.cz
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271124
+SUMMARY:Dětské polytrauma 2027 – simulační workshop
+LOCATION:SIMLEK – areál LF OU\, budova ZZ\, Syllabova 19\, Ostrava-Ví
+ tkovice
+DESCRIPTION:Předběžný termín. Týmové simulace a praktická stanovi
+ ště péče o dítě s polytraumatem pro čtyřčlenné týmy lékařů\
+ , sester a záchranářů. https://radimh.github.io/dp-web-2027/workshop.
+ html
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

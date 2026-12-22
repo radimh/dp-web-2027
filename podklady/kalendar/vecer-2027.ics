@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Detske polytrauma//web//CS
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vecer-2027@detskepolytrauma.cz
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:Dětské polytrauma 2027 – společenský večer
+LOCATION:Rock and Roll GARAGE Club Ostrava\, Martinovská 3262/50\, Ostra
+ va-Martinov
+DESCRIPTION:Předběžný termín. Neformální setkání přednášejíc
+ ích\, lektorů a účastníků. Vstupenku lze koupit jen spolu s worksho
+ pem nebo konferencí. https://radimh.github.io/dp-web-2027/konference.htm
+ l
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

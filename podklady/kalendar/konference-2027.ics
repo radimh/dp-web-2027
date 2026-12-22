@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Detske polytrauma//web//CS
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:konference-2027@detskepolytrauma.cz
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:Dětské polytrauma 2027 – konference
+LOCATION:Aula VŠB – Technická univerzita Ostrava\, 17. listopadu 2172
+ /15\, Ostrava-Poruba
+DESCRIPTION:Předběžný termín. Celodenní konference o péči o těž
+ ce poraněné dítě od místa nehody po rehabilitaci pro lékaře\, sest
+ ry\, záchranáře a studenty. https://radimh.github.io/dp-web-2027/konfe
+ rence.html
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

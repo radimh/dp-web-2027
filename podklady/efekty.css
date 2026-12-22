@@ -7,15 +7,24 @@
 /* ořez na <main>, ne na <body>: na telefonu by zvětšená náplast jinak rozšířila celou stránku */
 main { overflow-x: clip; }
 
+/* 0. Ikony (SVG v kódu) a fotky (skutečné obrázky, vyplní svůj rámeček). :where = třídy z styl.css mají přednost */
+:where(.ikona) { display: inline-block; flex: none; font-size: 24px; vertical-align: middle; }
+.ikona { width: 1em; height: 1em; fill: currentColor; }
+.foto { position: relative; isolation: isolate; }
+.foto > .foto-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; border-radius: inherit; }
+
+main section[id] { scroll-margin-top: 80px; } /* přilepená hlavička nezakryje nadpis */
+
 /* 1. Plynulý přechod mezi stránkami, hlavička zůstává na místě */
 @view-transition { navigation: auto; }
 header.sticky { view-transition-name: hlavicka; transition: box-shadow .25s; }
 header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 
-/* 2. Karty se při scrollování vynoří (třídu přidává skript jen prvkům pod okrajem okna) */
-.fx-karta, .fx-karta.fx-foto { transition: opacity .6s var(--out), translate .6s var(--out); transition-delay: var(--fx-d, 0ms); }
-.fx-ceka { opacity: 0; translate: 0 28px; }
+/* 2. Karty se při scrollování vynoří (třídu přidává skript jen prvkům pod okrajem okna).
+   Prvky zůstávají pořád viditelné, jen se posunou: AI agent nebo náhled, který si stránku vyfotí bez scrollování, nesmí vidět prázdno. */
+.fx-karta, .fx-karta.fx-foto { transition: translate .6s var(--out); transition-delay: var(--fx-d, 0ms); }
+.fx-ceka { translate: 0 36px; }
 
 /* 3. Náplast s termínem se při načtení „přilepí“ */
 @keyframes fx-prilep { 0% { opacity: 0; scale: 1.25; rotate: 7deg; } 60% { opacity: 1; scale: .97; rotate: -1deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
@@ -29,8 +38,8 @@ header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
 .fx-retez.fx-hotovo .fx-krok { background-color: var(--pink) !important; scale: 1; }
 
 /* 5. Panáčci vyskočí, když se k nim doscrolluje, a po najetí nebo klepnutí se zakývají */
-.fx-panacek { transform-origin: center bottom; transition: scale .6s var(--spring), opacity .2s; }
-.fx-panacek.fx-schovany { scale: .4; opacity: 0; }
+.fx-panacek { transform-origin: center bottom; transition: scale .6s var(--spring); }
+.fx-panacek.fx-schovany { scale: .72; }
 @keyframes fx-kyv { 0%, 100% { rotate: 0deg; } 20% { rotate: -7deg; } 45% { rotate: 6deg; } 70% { rotate: -4deg; } 88% { rotate: 2deg; } }
 .fx-panacek.fx-kyve { animation: fx-kyv .9s ease-in-out; }
 
@@ -107,4 +116,4 @@ header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
 }
-@media print { .fx-ceka, .fx-panacek.fx-schovany { opacity: 1; translate: none; scale: none; } .fx-menu, .fx-menu-btn { display: none; } }
+@media print { .fx-ceka, .fx-panacek.fx-schovany { translate: none; scale: none; } .fx-menu, .fx-menu-btn { display: none; } }
