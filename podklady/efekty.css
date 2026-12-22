@@ -4,7 +4,8 @@
 
 :root { --navy: #1B365D; --blue: #0072BC; --pink: #FFA3CF; --pink-light: #FFE6F2; --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.22, 1, .36, 1); }
 
-body { overflow-x: clip; }
+/* ořez na <main>, ne na <body>: na telefonu by zvětšená náplast jinak rozšířila celou stránku */
+main { overflow-x: clip; }
 
 /* 1. Plynulý přechod mezi stránkami, hlavička zůstává na místě */
 @view-transition { navigation: auto; }
