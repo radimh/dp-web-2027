@@ -21,6 +21,16 @@ header.sticky { view-transition-name: hlavicka; transition: box-shadow .25s; }
 header.fx-posun { box-shadow: 0 8px 24px rgba(27, 54, 93, .14); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 
+/* 1b. Větší logo na úvodní stránce přesahuje do úvodu, po posunutí nebo otevření menu se vrátí do lišty */
+.velke-logo a:has(> div > img) { position: relative; width: 56px; height: 56px; }
+.velke-logo a > div:has(> img) { position: absolute; left: 0; top: -2px; width: min(92px, 24vw); height: min(92px, 24vw); padding: 4px; box-shadow: 0 8px 22px rgba(27, 54, 93, .28); transition: width .3s var(--out), height .3s var(--out), top .3s var(--out), padding .3s var(--out), box-shadow .3s; }
+@media (max-width: 479.98px) { .velke-logo .rounded-full:is(a, button) { padding-inline: 14px; } }
+@media (min-width: 1024px) {
+  .velke-logo a:has(> div > img) { width: 132px; }
+  .velke-logo a > div:has(> img) { width: 132px; height: 132px; padding: 5px; }
+}
+.velke-logo.fx-posun a > div:has(> img), .velke-logo:has(.fx-menu-btn[aria-expanded=true]) a > div:has(> img) { top: 0; width: 56px; height: 56px; padding: 0; box-shadow: none; }
+
 /* 2. Karty se při scrollování vynoří (třídu přidává skript jen prvkům pod okrajem okna).
    Prvky zůstávají pořád viditelné, jen se posunou: AI agent nebo náhled, který si stránku vyfotí bez scrollování, nesmí vidět prázdno. */
 .fx-karta, .fx-karta.fx-foto { transition: translate .6s var(--out); transition-delay: var(--fx-d, 0ms); }
